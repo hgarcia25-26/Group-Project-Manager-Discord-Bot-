@@ -31,7 +31,7 @@ Token = os.getenv("DISCORD_TOKEN")
 intents = discord.Intents.default()
 intents.message_content = True
 
-bot = commands.Bot(command_prefix="!", intents=intents)
+bot = commands.Bot(command_prefix="!", intents=intents, help_command=None)
 
 #JSON File location
 FILE = "tasks.json"
@@ -151,5 +151,30 @@ async def complete_task(ctx, task_id: str):
     await ctx.send(f"Task #{task_id} is now marked as completed!")
     await ctx.send(random.choice(DONE_GIFS))
     
+# Meeting and help commands
 
+@bot.command()
+async def meeting(ctx, *, title="Team Meeting"):
+    notes = (
+        f"**Meeting Notes: {title}**\n"
+        "**Date:** \n"
+        "**Attendees:** \n"
+        "**Topics Discussed:** \n"
+        "**Decisions Made:** \n"
+        "**Next Meeting Time:** "
+    )
+    await ctx.send(notes)
+
+
+@bot.command()
+async def help(ctx):
+    msg = (
+        "**Available Commands:**\n"
+        "`!meeting` - Posts a template for meeting notes\n"
+        "`!addtask @user YYYY-MM-DD description` - Add a new task\n"
+        "`!tasks_list` - Show open tasks (or add `@user` to filter)\n"
+        "`!done id` - Mark a task as completed\n"
+        "`!help` - Shows this list of commands"
+    )
+    await ctx.send(msg)
 bot.run(Token)
